@@ -10,7 +10,8 @@ import (
 	"regexp"
 	"time"
 
-	"github.com/yuin/goldmark/v2"
+	"github.com/yuin/goldmark/v2/parser"
+	"github.com/yuin/goldmark/v2/renderer/html"
 
 	"github.com/yokonao/cc-memory-view/internal/memory"
 )
@@ -93,6 +94,11 @@ func (s *Server) memoryID(file string) string {
 	return filepath.ToSlash(rel)
 }
 
+var (
+	mdParser   = parser.New()
+	mdRenderer = html.New()
+)
+
 var memoryLinkRe = regexp.MustCompile(`\[\[[^\[\]]+\]\]`)
 
 // render converts Markdown to HTML, turning [[name]] into links to the
@@ -106,7 +112,8 @@ func render(body string, ids map[string]string) (string, error) {
 		return s
 	})
 	var buf bytes.Buffer
-	if err := goldmark.Convert([]byte(src), &buf); err != nil {
+	b := []byte(src)
+	if err := mdRenderer.Render(&buf, b, mdParser.Parse(b)); err != nil {
 		return "", err
 	}
 	return buf.String(), nil
