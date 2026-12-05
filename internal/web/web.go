@@ -10,7 +10,7 @@ import (
 	"regexp"
 	"time"
 
-	"github.com/yuin/goldmark"
+	"github.com/yuin/goldmark/v2"
 
 	"github.com/yokonao/cc-memory-view/internal/memory"
 )
