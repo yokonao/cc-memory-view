@@ -1,5 +1,15 @@
 # Changelog
 
+## v0.0.10 - 2026-12-20
+
+### Security
+
+- Built with Go 1.27.5, which includes security fixes to the `encoding/json`, `encoding/json/v2`, `mime`, `mime/multipart`, and `net/http` packages.
+
+### Changed
+
+- Memory files are rendered with goldmark v2.2.0 instead of v1.
+
 ## v0.0.9 - 2026-11-17
 
 ### Fixed
